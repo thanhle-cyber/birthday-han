@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Hân 💗</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ffb6c1,#ff69b4);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+/* màn hình mở thiệp */
+
+#openScreen{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:linear-gradient(135deg,#ffc0cb,#ff69b4);
+color:white;
+font-size:30px;
+cursor:pointer;
+z-index:10;
+}
+
+/* card */
+
+.card{
+display:none;
+background:white;
+padding:30px;
+width:420px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+animation:appear 1.5s ease;
+}
+
+@keyframes appear{
+from{
+opacity:0;
+transform:scale(0.6);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+h1{
+color:#ff1493;
+}
+
+img{
+width:260px;
+border-radius:15px;
+margin:15px 0;
+}
+
+.message{
+font-size:18px;
+line-height:1.6;
+color:#444;
+}
+
+.cake{
+font-size:60px;
+margin-top:10px;
+}
+
+/* hearts */
+
+.heart{
+position:absolute;
+color:#ff1493;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="openScreen">
+💗 Click để mở thiệp sinh nhật 💗
+</div>
+
+<div class="card" id="card">
+
+<h1>Happy Birthday Hân 💗</h1>
+
+<img src="han.jpg">
+
+<p class="message">
+Chúc em bé iu sinh nhật vui vẻ 🎂 <br><br>
+
+Tuổi mới chúc em luôn xinh đẹp, đáng yêu  
+và vẫn sẽ là người yêu anh trong khoảng thời gian sắp tới.  
+
+<br><br>
+
+Anh yêu em rất nhiều ❤️
+</p>
+
+<div class="cake">🎂</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="music.mp3">
+</audio>
+
+<script>
+
+/* mở thiệp */
+
+document.getElementById("openScreen").onclick=function(){
+
+document.getElementById("openScreen").style.display="none";
+document.getElementById("card").style.display="block";
+
+document.getElementById("music").play();
+
+startHearts();
+
+}
+
+/* tạo tim bay */
+
+function startHearts(){
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="💗";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*30+10)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+},300)
+
+}
+
+</script>
+
+</body>
+</html>
